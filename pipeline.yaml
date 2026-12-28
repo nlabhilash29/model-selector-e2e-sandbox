@@ -1,0 +1,48 @@
+kind: pipeline
+id: sample-repo
+draft: true
+units:
+- id: sample-repo
+  steps:
+  - id: anchor_extraction
+    text: Model call anchor_extraction in anchor_extraction.ts
+    task_type: extraction
+    model: openai/gpt-4o
+    prompt_file: null
+    config_file: null
+    config_key: null
+  - id: gateway_classify
+    text: Model call gateway_classify in gateway_classify.py
+    task_type: pick_one
+    model: anthropic/claude-sonnet-4
+    prompt_file: null
+    config_file: null
+    config_key: null
+  - id: handover_summary
+    text: Model call handover_summary in handover_summary.py
+    task_type: summarization
+    model: openai/gpt-4o
+    prompt_file: null
+    config_file: null
+    config_key: null
+  - id: playbook_rank
+    text: Model call playbook_rank in playbook_rank.py
+    task_type: rank
+    model: openai/gpt-4o
+    prompt_file: null
+    config_file: null
+    config_key: null
+  - id: policy_check
+    text: Model call policy_check in policy_check.py
+    task_type: yes_no
+    model: anthropic/claude-sonnet-4
+    prompt_file: null
+    config_file: null
+    config_key: null
+  - id: root_cause
+    text: Model call root_cause in root_cause.py
+    task_type: diagnosis
+    model: openai/gpt-4o
+    prompt_file: null
+    config_file: null
+    config_key: null

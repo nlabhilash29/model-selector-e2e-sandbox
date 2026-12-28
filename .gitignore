@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local secrets and model-selector run artifacts
+.env
+.env.*
+.model-selector/
+
+# OS
+.DS_Store

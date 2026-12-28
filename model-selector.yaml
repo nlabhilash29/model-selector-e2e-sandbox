@@ -1,0 +1,30 @@
+version: 1
+budget_usd: 2.0
+targets:
+  default:
+    accuracy: 0.80
+    latency_ms: 2000
+weights:
+  quality: 0.55
+  cost: 0.25
+  latency: 0.20
+repeats: 3
+early_prune: true
+prune_after_cases: 2
+confidence_threshold: 0.6
+synthetic_per_example: 1
+generator_family: openai
+judge_family: anthropic
+provider: mock
+reasoning_model: mock-frontier
+reasoning_provider: mock
+max_rounds: 3
+judge_model: mock-judge
+generator_model: mock-generator
+# Sample-run setting only. The tool does not choose this for you.
+ranking:
+  priority: accuracy
+  limits:
+    accuracy: hard
+    cost: hard
+    latency: soft
