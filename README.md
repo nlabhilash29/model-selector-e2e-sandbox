@@ -27,3 +27,5 @@ For a keyless local run that uses the mock provider:
 ```bash
 model-selector audit . --offline
 ```
+
+The sample config lives in tests/model-selector.yaml so a fresh clone starts with the setup questions.
