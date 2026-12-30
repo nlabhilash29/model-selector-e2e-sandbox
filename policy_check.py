@@ -7,7 +7,7 @@ client = anthropic.Anthropic()
 
 def is_allowed(text: str) -> str:
     message = client.messages.create(
-        model="anthropic/claude-sonnet-4",
+        model="liquid/d1.3",
         max_tokens=64,
         messages=[
             {

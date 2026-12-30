@@ -2,7 +2,7 @@
 
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(model="openai/gpt-4o")
+llm = ChatOpenAI(model="openai/gpt-5.6-luna")
 
 
 def write_handover(notes: str) -> str:
