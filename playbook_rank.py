@@ -5,7 +5,7 @@ import litellm
 
 def rank_playbooks(query: str, options: list[str]) -> str:
     response = litellm.completion(
-        model="openai/gpt-4o",
+        model="openrouter/deepseek/deepseek-v4-flash",
         messages=[
             {
                 "role": "user",
