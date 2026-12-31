@@ -1,19 +1,17 @@
 """Plain-language policy check. Structured role checks would be code."""
 
 import anthropic
+from ask_decision import ask_decision
 
 client = anthropic.Anthropic()
 
 
 def is_allowed(text: str) -> str:
-    message = client.messages.create(
-        model="anthropic/claude-sonnet-4",
-        max_tokens=64,
-        messages=[
-            {
-                "role": "user",
-                "content": "Yes/No: is this person allowed Figma admin under the access policy? " + text,
-            }
-        ],
+    # Sends your rules and the case as a yes/no question to Clef Flash on OpenRouter.
+    # Returns "Yes" or "No".
+    message = ask_decision(
+        model="cloudflare/clef-flash",
+        question="Yes/No: is this person allowed Figma admin under the access policy?",
+        state=text,
     )
-    return message.content[0].text
+    return message
