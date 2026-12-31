@@ -5,7 +5,7 @@ import litellm
 
 def rank_playbooks(query: str, options: list[str]) -> str:
     response = litellm.completion(
-        model="openai/gpt-4o",
+        model="openrouter/google/gemma-4-26b-a4b-it",
         messages=[
             {
                 "role": "user",
