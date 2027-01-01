@@ -1,19 +1,17 @@
 """Acme gateway: classify a chat request. Currently pinned to a frontier model."""
 
 from openai import OpenAI
+from ask_decision import ask_decision
 
 client = OpenAI()
 
 
 def classify_request(text: str) -> str:
-    response = client.chat.completions.create(
-        model="anthropic/claude-sonnet-4",
-        messages=[
-            {
-                "role": "user",
-                "content": "Pick one: Service Request, Incident, Problem, or Change. " + text,
-            }
-        ],
-        temperature=0,
+    # Sends your rules and the case as a pick-one question to Liquid D1.3 on OpenRouter.
+    response = ask_decision(
+        model="liquid/d1.3",
+        question="Pick one: Service Request, Incident, Problem, or Change.",
+        state=text,
+        options=["Service Request", "Incident", "Problem", "Change"],
     )
-    return response.choices[0].message.content
+    return response
